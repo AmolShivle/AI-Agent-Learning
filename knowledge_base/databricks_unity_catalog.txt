@@ -1,0 +1,90 @@
+DATABRICKS UNITY CATALOG
+
+1. What is Unity Catalog?
+
+Unity Catalog is a centralized governance solution
+for data and AI assets in Databricks.
+
+It provides centralized access control, auditing,
+data discovery, lineage, and security across
+Databricks workspaces.
+
+2. Unity Catalog Architecture
+
+The main hierarchy is:
+
+Metastore
+    |
+Catalog
+    |
+Schema
+    |
+Table / View / Volume / Function / Model
+
+A metastore is the top-level container for
+metadata and governance.
+
+A catalog is the primary organizational unit
+within a metastore.
+
+A schema organizes tables, views, volumes,
+functions, and other objects.
+
+3. Managed Tables
+
+Managed tables are tables for which Unity Catalog
+manages both metadata and underlying data lifecycle.
+
+When a managed table is dropped, Databricks
+manages the cleanup of its underlying data,
+subject to platform retention and recovery behavior.
+
+4. External Tables
+
+External tables reference data stored in an
+external cloud storage location.
+
+Unity Catalog manages metadata and access controls,
+while the external data lifecycle is generally
+managed independently.
+
+5. Access Control
+
+Unity Catalog supports fine-grained access control.
+
+Permissions can be granted at different levels,
+including catalog, schema, table, view, and column.
+
+Example SQL:
+
+GRANT SELECT ON TABLE
+main.sales.customers TO `data_analysts`;
+
+6. Data Lineage
+
+Unity Catalog captures data lineage across
+supported data assets and workloads.
+
+Lineage helps identify upstream data sources
+and downstream dependencies.
+
+7. Storage Credentials and External Locations
+
+Storage credentials represent authentication
+to cloud storage.
+
+External locations combine a storage path
+with a storage credential.
+
+They help administrators govern access
+to cloud storage through Unity Catalog.
+
+8. Unity Catalog Benefits
+
+- Centralized data governance
+- Fine-grained access control
+- Data discovery
+- Data lineage
+- Audit capabilities
+- Secure data sharing
+- Consistent governance across workspaces
