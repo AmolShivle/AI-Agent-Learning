@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 from langchain.agents import create_agent

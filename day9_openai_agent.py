@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-
+from pathlib import Path
 from langchain_openai import ChatOpenAI
 from typing import TypedDict, Annotated
 from langchain_core.messages import (

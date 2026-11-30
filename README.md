@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🚀 My AI Agent Development Journey | GenAI Engineer
 
 Welcome to my **AI Agent Development Journey!**
