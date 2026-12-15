@@ -1,0 +1,43 @@
+2026-12-15 16:21:36,993 | INFO | LangGraph workflow compiled with SQLite checkpointing.
+2026-12-15 16:21:40,473 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:21:40,494 | INFO | Routing decision: pipeline_monitoring
+2026-12-15 16:21:40,496 | INFO | Starting Pipeline Monitoring Agent
+2026-12-15 16:22:34,486 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:22:34,486 | INFO | Pipeline Monitoring Agent completed successfully in 54.00 seconds
+2026-12-15 16:22:36,753 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:22:36,775 | INFO | Routing decision: root_cause
+2026-12-15 16:22:36,775 | INFO | Starting Root Cause Agent
+2026-12-15 16:23:29,471 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:23:29,474 | INFO | Root Cause Agent completed successfully in 52.70 seconds
+2026-12-15 16:23:31,418 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:23:31,418 | INFO | Routing decision: data_quality
+2026-12-15 16:23:31,418 | INFO | Starting Data Quality Agent
+2026-12-15 16:24:07,893 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:24:07,901 | INFO | Data Quality Agent completed successfully in 36.47 seconds
+2026-12-15 16:24:17,793 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:24:17,797 | INFO | Routing decision: data_analysis
+2026-12-15 16:24:17,800 | INFO | Starting Data Analysis Agent
+2026-12-15 16:24:51,389 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:24:51,398 | INFO | Data Analysis Agent completed successfully in 33.60 seconds
+2026-12-15 16:24:53,331 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:24:53,346 | WARNING | Maximum specialist execution limit reached
+2026-12-15 16:24:53,348 | INFO | Workflow finished with status: COMPLETED
+2026-12-15 16:28:12,065 | INFO | LangGraph workflow compiled with SQLite checkpointing.
+2026-12-15 16:29:03,811 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:29:03,831 | INFO | Routing decision: pipeline_monitoring
+2026-12-15 16:29:03,831 | INFO | Starting Pipeline Monitoring Agent
+2026-12-15 16:29:36,680 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:29:36,691 | INFO | Pipeline Monitoring Agent completed successfully in 32.86 seconds
+2026-12-15 16:29:38,695 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:29:38,700 | INFO | Routing decision: root_cause
+2026-12-15 16:29:38,700 | INFO | Starting Root Cause Agent
+2026-12-15 16:30:25,984 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:30:25,996 | INFO | Root Cause Agent completed successfully in 47.29 seconds
+2026-12-15 16:30:29,624 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:30:29,628 | INFO | Routing decision: data_quality
+2026-12-15 16:30:29,635 | INFO | Starting Data Quality Agent
+2026-12-15 16:31:05,175 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:31:05,180 | INFO | Data Quality Agent completed successfully in 35.54 seconds
+2026-12-15 16:31:07,379 | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 16:31:07,381 | INFO | Routing decision: finish
+2026-12-15 16:31:07,381 | INFO | Workflow finished with status: COMPLETED
