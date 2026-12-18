@@ -9,9 +9,10 @@ wheels/
 # Virtual environments
 .venv
 
+
 # Secrets
 .env
-
+!.env.example
 
 # ChromaDB vector database
 chroma_db/
@@ -21,3 +22,4 @@ chroma_db/
 *.sqlite
 *.sqlite3
 *.log
+*.jsonl
