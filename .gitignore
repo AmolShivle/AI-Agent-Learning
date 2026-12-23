@@ -23,3 +23,6 @@ chroma_db/
 *.sqlite3
 *.log
 *.jsonl
+
+#Docker environment variables
+*.env.docker

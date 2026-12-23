@@ -76,14 +76,20 @@ def databricks_api_get(endpoint: str, params: dict = None):
             )
 
             if not retryable:
+
+                error_details = error.response.text[:1000]
+
                 logger.error(
-                    "Permanent Databricks HTTP error: %s",
-                    status_code
+                    "Permanent Databricks HTTP error: %s | Details: %s",
+                    status_code,
+                    error_details
                 )
 
                 raise RuntimeError(
-                    f"Databricks API HTTP error: {status_code}"
+                    f"Databricks API HTTP error: {status_code} | "
+                    f"Details: {error_details}"
                 ) from error
+
 
             logger.warning(
                 "Temporary HTTP error: %s | Attempt: %s",
