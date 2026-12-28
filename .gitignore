@@ -5,6 +5,7 @@ build/
 dist/
 wheels/
 *.egg-info
+*.py[cod]
 
 # Virtual environments
 .venv
