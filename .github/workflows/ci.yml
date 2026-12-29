@@ -9,6 +9,8 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+
 jobs:
   python-check:
     name: Python CI Checks
@@ -32,14 +34,26 @@ jobs:
       - name: Verify Python version
         run: python --version
 
+      - name: Verify GitHub secrets
+        if: github.event_name == 'push'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          test -n "$OPENAI_API_KEY"
+          test -n "$DATABRICKS_HOST"
+          test -n "$DATABRICKS_TOKEN"
+          echo "All required GitHub secrets are configured."
+
       - name: Check Python syntax
         run: python -m compileall -q day22_local_deployment/app
 
       - name: Run Day20 unit tests
         env:
-          DATABRICKS_HOST: https://example.databricks.com
-          DATABRICKS_TOKEN: ci-test-token
-          OPENAI_API_KEY: ci-test-openai-key
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
           python -m pytest -q day20_production_agent/test_state.py day20_production_agent/tests/test_retry_errors.py
 
