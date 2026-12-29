@@ -1,5 +1,12 @@
 name: AI Agent CI Pipeline
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-agent-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -15,6 +22,7 @@ jobs:
   python-check:
     name: Python CI Checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -24,6 +32,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: day22_local_deployment/requirements.txt
 
       - name: Install dependencies
         run: |
@@ -35,7 +45,7 @@ jobs:
         run: python --version
 
       - name: Verify GitHub secrets
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
@@ -51,11 +61,21 @@ jobs:
 
       - name: Run Day20 unit tests
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+          DATABRICKS_HOST: https://example.databricks.com
+          DATABRICKS_TOKEN: ci-test-token
+          OPENAI_API_KEY: ci-test-openai-key
         run: |
           python -m pytest -q day20_production_agent/test_state.py day20_production_agent/tests/test_retry_errors.py
+
+  docker-build:
+    name: Docker Build Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: python-check
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Build Docker image
         run: |
