@@ -42,6 +42,7 @@ jobs:
           OPENAI_API_KEY: ci-test-openai-key
         run: |
           python -m pytest -q day20_production_agent/test_state.py day20_production_agent/tests/test_retry_errors.py
+
       - name: Build Docker image
         run: |
-          docker build -t ai-agent-api:ci ./day22_local_deployment
+          docker build -f day22_local_deployment/Dockerfile -t ai-agent-api:ci .
