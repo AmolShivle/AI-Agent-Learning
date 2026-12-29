@@ -151,5 +151,5 @@ It does not automatically push images to Docker Hub or deploy to a cloud platfor
 - Least-privilege security.
 - CI troubleshooting.
 
-**Project:** AI Agent Learning Journey – Day 23  
+**Project:** AI Agent Learning Journey – Day 23
 **Repository:** https://github.com/AmolShivle/AI-Agent-Learning
