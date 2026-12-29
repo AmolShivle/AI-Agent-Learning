@@ -16,6 +16,7 @@ def test_authentication_error_not_retried(mock_get):
 
     response = Mock()
     response.status_code = 401
+    response.text = "Unauthorized"
 
     response.raise_for_status.side_effect = requests.HTTPError(
         "401 Unauthorized",
